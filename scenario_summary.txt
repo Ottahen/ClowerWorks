@@ -1,0 +1,11 @@
+io-echo succeeded attempt= 1 error= None
+io-sleep succeeded attempt= 1 error= None
+cpu-fib succeeded attempt= 1 error= None
+cpu-primes succeeded attempt= 1 error= None
+flaky-retry failed attempt= 4 error= circuit is open
+permanent-error failed attempt= 1 error= validation rejected
+deadline-timeout failed attempt= 2 error= 
+rate-limited-1 succeeded attempt= 1 error= None
+rate-limited-2 succeeded attempt= 1 error= None
+rate-limited-3 cancelled attempt= 0 error= cancelled by caller
+metrics= {'submitted': 10, 'started': 13, 'succeeded': 6, 'failed': 3, 'retried': 4, 'cancelled': 1, 'timed_out': 2, 'circuit_rejected': 2, 'average_latency': 0.024598325011678614, 'active': 0}

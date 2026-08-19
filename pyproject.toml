@@ -1,0 +1,10 @@
+[project]
+name = "advanced-concurrency-platform"
+version = "0.1.0"
+description = "A durable multi-backend Python concurrency orchestration platform"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

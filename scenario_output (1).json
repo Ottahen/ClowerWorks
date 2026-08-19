@@ -1,0 +1,394 @@
+{
+  "jobs": [
+    {
+      "job_id": "io-echo",
+      "state": "succeeded",
+      "attempt": 1,
+      "result": "hello",
+      "error": null
+    },
+    {
+      "job_id": "io-sleep",
+      "state": "succeeded",
+      "attempt": 1,
+      "result": {
+        "slept": 0.03
+      },
+      "error": null
+    },
+    {
+      "job_id": "cpu-fib",
+      "state": "succeeded",
+      "attempt": 1,
+      "result": 4224696333392304878706725602341482782579852840250681098010280137314308584370130707224123599639141511088446087538909603607640194711643596029271983312598737326253555802606991585915229492453904998722256795316982874482472992263901833716778060607011615497886719879858311468870876264597369086722884023654422295243347964480139515349562972087652656069529806499841977448720155612802665404554171717881930324025204312082516817125,
+      "error": null
+    },
+    {
+      "job_id": "cpu-primes",
+      "state": "succeeded",
+      "attempt": 1,
+      "result": 669,
+      "error": null
+    },
+    {
+      "job_id": "flaky-retry",
+      "state": "succeeded",
+      "attempt": 2,
+      "result": {
+        "attempt": 2,
+        "recovered": true
+      },
+      "error": null
+    },
+    {
+      "job_id": "permanent-error",
+      "state": "failed",
+      "attempt": 1,
+      "result": null,
+      "error": "validation rejected"
+    },
+    {
+      "job_id": "deadline-timeout",
+      "state": "failed",
+      "attempt": 2,
+      "result": null,
+      "error": "job deadline-timeout exceeded deadline of 0.020s"
+    },
+    {
+      "job_id": "rate-limited-1",
+      "state": "succeeded",
+      "attempt": 1,
+      "result": {
+        "slept": 0.01
+      },
+      "error": null
+    },
+    {
+      "job_id": "rate-limited-2",
+      "state": "succeeded",
+      "attempt": 1,
+      "result": {
+        "slept": 0.01
+      },
+      "error": null
+    },
+    {
+      "job_id": "rate-limited-3",
+      "state": "cancelled",
+      "attempt": 0,
+      "result": null,
+      "error": "cancelled by caller"
+    }
+  ],
+  "metrics": {
+    "submitted": 10,
+    "started": 11,
+    "succeeded": 7,
+    "failed": 2,
+    "retried": 2,
+    "cancelled": 1,
+    "timed_out": 2,
+    "circuit_rejected": 0,
+    "average_latency": 0.02831286134790968,
+    "active": 0
+  },
+  "events": [
+    {
+      "timestamp": 1787146598.802034,
+      "event_type": "scheduler_started",
+      "job_id": null,
+      "fields": {
+        "recovered": 0
+      }
+    },
+    {
+      "timestamp": 1787146598.8028777,
+      "event_type": "job_submitted",
+      "job_id": "io-echo",
+      "fields": {
+        "kind": "io",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.8034902,
+      "event_type": "job_submitted",
+      "job_id": "io-sleep",
+      "fields": {
+        "kind": "io",
+        "priority": 20
+      }
+    },
+    {
+      "timestamp": 1787146598.8042123,
+      "event_type": "job_submitted",
+      "job_id": "cpu-fib",
+      "fields": {
+        "kind": "cpu",
+        "priority": 10
+      }
+    },
+    {
+      "timestamp": 1787146598.805293,
+      "event_type": "job_started",
+      "job_id": "io-echo",
+      "fields": {
+        "attempt": 1,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.8057926,
+      "event_type": "job_started",
+      "job_id": "io-sleep",
+      "fields": {
+        "attempt": 1,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.8062484,
+      "event_type": "job_submitted",
+      "job_id": "cpu-primes",
+      "fields": {
+        "kind": "cpu",
+        "priority": 10
+      }
+    },
+    {
+      "timestamp": 1787146598.806649,
+      "event_type": "job_started",
+      "job_id": "cpu-fib",
+      "fields": {
+        "attempt": 1,
+        "backend": "cpu"
+      }
+    },
+    {
+      "timestamp": 1787146598.8081262,
+      "event_type": "job_submitted",
+      "job_id": "flaky-retry",
+      "fields": {
+        "kind": "flaky",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.808962,
+      "event_type": "job_started",
+      "job_id": "cpu-primes",
+      "fields": {
+        "attempt": 1,
+        "backend": "cpu"
+      }
+    },
+    {
+      "timestamp": 1787146598.8096828,
+      "event_type": "job_submitted",
+      "job_id": "permanent-error",
+      "fields": {
+        "kind": "io",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.8100352,
+      "event_type": "job_submitted",
+      "job_id": "deadline-timeout",
+      "fields": {
+        "kind": "io",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.8103695,
+      "event_type": "job_submitted",
+      "job_id": "rate-limited-1",
+      "fields": {
+        "kind": "io",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.8106787,
+      "event_type": "job_submitted",
+      "job_id": "rate-limited-2",
+      "fields": {
+        "kind": "io",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.811069,
+      "event_type": "job_submitted",
+      "job_id": "rate-limited-3",
+      "fields": {
+        "kind": "io",
+        "priority": 100
+      }
+    },
+    {
+      "timestamp": 1787146598.811592,
+      "event_type": "job_cancelled",
+      "job_id": "rate-limited-3",
+      "fields": {
+        "reason": "caller"
+      }
+    },
+    {
+      "timestamp": 1787146598.81644,
+      "event_type": "job_succeeded",
+      "job_id": "io-echo",
+      "fields": {
+        "attempt": 1
+      }
+    },
+    {
+      "timestamp": 1787146598.8169582,
+      "event_type": "job_started",
+      "job_id": "flaky-retry",
+      "fields": {
+        "attempt": 1,
+        "backend": "flaky"
+      }
+    },
+    {
+      "timestamp": 1787146598.8175228,
+      "event_type": "job_retry_scheduled",
+      "job_id": "flaky-retry",
+      "fields": {
+        "attempt": 1,
+        "delay": 0.01
+      }
+    },
+    {
+      "timestamp": 1787146598.8182056,
+      "event_type": "job_started",
+      "job_id": "permanent-error",
+      "fields": {
+        "attempt": 1,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.8188524,
+      "event_type": "job_failed",
+      "job_id": "permanent-error",
+      "fields": {
+        "attempt": 1,
+        "error": "validation rejected"
+      }
+    },
+    {
+      "timestamp": 1787146598.819315,
+      "event_type": "job_started",
+      "job_id": "deadline-timeout",
+      "fields": {
+        "attempt": 1,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.8373425,
+      "event_type": "job_succeeded",
+      "job_id": "io-sleep",
+      "fields": {
+        "attempt": 1
+      }
+    },
+    {
+      "timestamp": 1787146598.837944,
+      "event_type": "job_started",
+      "job_id": "rate-limited-1",
+      "fields": {
+        "attempt": 1,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.8407242,
+      "event_type": "job_retry_scheduled",
+      "job_id": "deadline-timeout",
+      "fields": {
+        "attempt": 1,
+        "delay": 0.01
+      }
+    },
+    {
+      "timestamp": 1787146598.841322,
+      "event_type": "job_started",
+      "job_id": "rate-limited-2",
+      "fields": {
+        "attempt": 1,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.849185,
+      "event_type": "job_succeeded",
+      "job_id": "rate-limited-1",
+      "fields": {
+        "attempt": 1
+      }
+    },
+    {
+      "timestamp": 1787146598.8499362,
+      "event_type": "job_started",
+      "job_id": "flaky-retry",
+      "fields": {
+        "attempt": 2,
+        "backend": "flaky"
+      }
+    },
+    {
+      "timestamp": 1787146598.8505547,
+      "event_type": "job_succeeded",
+      "job_id": "flaky-retry",
+      "fields": {
+        "attempt": 2
+      }
+    },
+    {
+      "timestamp": 1787146598.8530817,
+      "event_type": "job_succeeded",
+      "job_id": "rate-limited-2",
+      "fields": {
+        "attempt": 1
+      }
+    },
+    {
+      "timestamp": 1787146598.8535748,
+      "event_type": "job_started",
+      "job_id": "deadline-timeout",
+      "fields": {
+        "attempt": 2,
+        "backend": "io"
+      }
+    },
+    {
+      "timestamp": 1787146598.8746831,
+      "event_type": "job_failed",
+      "job_id": "deadline-timeout",
+      "fields": {
+        "attempt": 2,
+        "error": "job deadline-timeout exceeded deadline of 0.020s"
+      }
+    },
+    {
+      "timestamp": 1787146598.907796,
+      "event_type": "job_succeeded",
+      "job_id": "cpu-fib",
+      "fields": {
+        "attempt": 1
+      }
+    },
+    {
+      "timestamp": 1787146598.9093099,
+      "event_type": "job_succeeded",
+      "job_id": "cpu-primes",
+      "fields": {
+        "attempt": 1
+      }
+    }
+  ]
+}
